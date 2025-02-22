@@ -67,9 +67,6 @@ brew install --cask zotero
 # Fonts                                                                        #
 ################################################################################
 
-# Set up
-brew tap homebrew/cask-fonts
-
 # Install
 brew install --cask font-iosevka
 brew install --cask font-new-york
