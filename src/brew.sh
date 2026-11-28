@@ -1,16 +1,4 @@
 ################################################################################
-# Homebrew                                                                     #
-################################################################################
-
-# Install
-NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-# Set up for the rest of this install (`.zshrc` handles new shells)
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-
-
-################################################################################
 # Packages                                                                     #
 ################################################################################
 
