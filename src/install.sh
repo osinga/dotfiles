@@ -6,7 +6,7 @@
 git clone --bare https://github.com/osinga/dotfiles.git ~/.dotfiles
 
 # Define the alias in the current shell scope
-alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
 # Checkout the content from the bare repository
 dotfiles checkout --force
