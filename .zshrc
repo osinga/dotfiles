@@ -24,7 +24,8 @@ alias dev='cd ~/Developer'
 # Direct access to the Dotfiles repository
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
-# Update all apps, tools, and plugins
+# Maintenance scripts
+alias clean='~/src/clean.sh'
 alias update='~/src/update.sh'
 
 # Vim-style exit
