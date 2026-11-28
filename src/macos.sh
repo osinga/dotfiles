@@ -2,14 +2,8 @@
 # Setup                                                                        #
 ################################################################################
 
-# Close any open System Preferences panes to prevent them from overriding
-osascript -e 'tell application "System Preferences" to quit'
-
-# Ask for the administrator password upfront
-sudo -v
-
-# Keep-alive: update existing `sudo` time stamp until `macos.sh` has finished
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+# Close System Settings to prevent it from overriding the settings below
+osascript -e 'quit app "System Settings"'
 
 
 
@@ -24,25 +18,9 @@ defaults write NSGlobalDomain AppleWindowTabbingMode -string "always"
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true
 defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode2 -bool true
 
-# Disable the “Are you sure you want to open this application?” dialog
-defaults write com.apple.LaunchServices LSQuarantine -bool false
-
-# Require password immediately after sleep or screen saver begins
-defaults write com.apple.screensaver askForPassword -bool true
-defaults write com.apple.screensaver askForPasswordDelay -int 0
-
 # Remove Spotlight and Siri from the menu bar
 defaults -currentHost write com.apple.Spotlight MenuItemHidden -bool true
 defaults write com.apple.Siri StatusMenuVisible -bool false
-
-
-
-################################################################################
-# App Store                                                                    #
-################################################################################
-
-# Check for software updates daily, not just once per week
-defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
 
 
@@ -70,8 +48,8 @@ defaults write com.apple.dock show-recents -bool false
 # Enable the App Expose gesture
 defaults write com.apple.dock showAppExposeGestureEnabled -bool true
 
-# Set the icon size of Dock items to 36 pixels
-defaults write com.apple.dock tilesize -int 36
+# Set the icon size of Dock items to 32 pixels
+defaults write com.apple.dock tilesize -int 32
 
 # Hot corners
 # Possible values:
@@ -89,7 +67,6 @@ defaults write com.apple.dock tilesize -int 36
 #    14: Quick Note
 # Bottom left screen corner → Put Display to Sleep
 defaults write com.apple.dock wvous-bl-corner -int 10
-defaults write com.apple.dock wvous-bl-modifier -int 0
 
 
 
@@ -98,8 +75,11 @@ defaults write com.apple.dock wvous-bl-modifier -int 0
 ################################################################################
 
 # Enable snap-to-grid for icons on the desktop and in other icon views
-/usr/libexec/PlistBuddy -c "Set :DesktopViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
-/usr/libexec/PlistBuddy -c "Set :StandardViewSettings:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+for view in DesktopViewSettings StandardViewSettings; do
+    # Add the setting on a new Mac, or change it when it already exists
+    /usr/libexec/PlistBuddy -c "Add :$view:IconViewSettings:arrangeBy string grid" ~/Library/Preferences/com.apple.finder.plist 2>/dev/null ||
+    /usr/libexec/PlistBuddy -c "Set :$view:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist
+done
 
 # Show all filename extensions
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -145,8 +125,8 @@ defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
 # Do not show tags in the sidebar
 defaults write com.apple.finder ShowRecentTags -bool false
 
-# Create the `Development` folder
-mkdir -p ~/Development
+# Create the `Developer` folder
+mkdir -p ~/Developer
 
 
 
@@ -159,12 +139,11 @@ defaults write com.apple.remindd enableAssignmentNotifications -bool false
 
 
 
-#################################################################################
-# Safari                                                                        #
-#################################################################################
+################################################################################
+# Safari                                                                       #
+################################################################################
 
 # Enable the Develop menu and the Web Inspector in Safari
-#defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
 defaults write com.apple.Safari IncludeDevelopMenu -bool true
 defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
 defaults write com.apple.Safari.SandboxBroker ShowDevelopMenu -bool true
@@ -201,9 +180,9 @@ defaults write com.apple.Safari ShowOverlayStatusBar -bool true
 
 
 
-#################################################################################
-# Terminal                                                                      #
-#################################################################################
+################################################################################
+# Terminal                                                                     #
+################################################################################
 
 # Install Oh My Zsh (in the folder `.zshrc` expects)
 ZSH="$HOME/.local/share/oh-my-zsh" sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
@@ -228,7 +207,7 @@ tell application "Terminal"
     do shell script "open '$HOME/src/One Dark.terminal'"
     do shell script "open '$HOME/src/One Light.terminal'"
 
-    -- Wait to ensure the theme has been hadded
+    -- Wait to ensure the themes have been added
     delay 1
 
     -- Set the default Terminal theme
@@ -239,7 +218,7 @@ tell application "Terminal"
 
     repeat with WindowID in AllOpenedWindows
         if InitiallyOpenedWindows does not contain WindowID then
-            -- Close the aditionally opened windows
+            -- Close the additionally opened windows
             close (every window whose id is WindowID)
         else
             -- Change the initially opened window's theme

@@ -36,7 +36,7 @@ HISTFILE=~/.local/state/zsh/history                 # Keep the history file out 
 # Aliases                                                                      #
 ################################################################################
 
-# Go to the Development directory
+# Go to the Developer directory
 alias dev='cd ~/Developer'
 
 # Direct access to the Dotfiles repository
