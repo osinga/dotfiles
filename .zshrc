@@ -82,7 +82,6 @@ function cd() {
 ################################################################################
 
 source $ZSH/oh-my-zsh.sh
-source ~/.config/op/plugins.sh
 source ~/.fzf.zsh
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 

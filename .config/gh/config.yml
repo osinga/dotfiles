@@ -1,0 +1,3 @@
+browser: open -a "Google Chrome"
+telemetry: disabled
+version: 1
