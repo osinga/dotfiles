@@ -104,4 +104,3 @@ export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
 
 # Terminal
 KEYTIMEOUT=1                                        # Kill the lag
-export TERM=xterm-256color-italic                   # Enable italics

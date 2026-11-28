@@ -214,29 +214,25 @@ mkdir -p ~/.cache/zsh ~/.local/state/zsh
 # Hide the line marks
 defaults write com.apple.Terminal ShowLineMarks -bool false
 
-# Enable italics
-tic ~/src/xterm-256color-italic.terminfo
-
-# Set my custom theme as the default
-osascript <<EOD
+# Set my custom theme as the default (not in CI, which can't control Terminal)
+[[ -z $CI ]] && osascript <<EOD
 tell application "Terminal"
     local InitiallyOpenedWindows
     local AllOpenedWindows
     local WindowID
 
-    set ThemeName to "One Dark"
-
     -- Get the IDs of all open Terminal windows
     set InitiallyOpenedWindows to id of every window
 
-    -- Add the custom theme
-    do shell script "open '~/src/" & ThemeName & ".terminal'"
+    -- Add the custom themes
+    do shell script "open '$HOME/src/One Dark.terminal'"
+    do shell script "open '$HOME/src/One Light.terminal'"
 
     -- Wait to ensure the theme has been hadded
     delay 1
 
     -- Set the default Terminal theme
-    set default settings to settings set ThemeName
+    set default settings to settings set "One Dark"
 
     -- Get the IDs of all open Terminal windows
     set AllOpenedWindows to id of every window
@@ -247,7 +243,7 @@ tell application "Terminal"
             close (every window whose id is WindowID)
         else
             -- Change the initially opened window's theme
-            set current settings of tabs of (every window whose id is WindowID) to settings set ThemeName
+            set current settings of tabs of (every window whose id is WindowID) to settings set "One Dark"
         end if
     end repeat
 end tell
