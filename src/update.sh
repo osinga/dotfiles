@@ -2,19 +2,21 @@
 # Update                                                                       #
 ################################################################################
 
-# App Store
-sudo softwareupdate -i -a           # Update App Store applications
+# macOS
+sudo softwareupdate --install --all # Install macOS updates
 
 # Homebrew
 brew update                         # Update to the latest version of Homebrew
 brew upgrade                        # Upgrade any already installed formulae
 
 # Node
-npm install npm@latest -g           # Update to the latest version of npm
-npm update -g                       # Update all global packages
+npm update --global                 # Update all global packages
+
+# Rust
+rustup update                       # Update the Rust toolchains
 
 # Vim
-vim +CocUpdate +PlugUpgrade +PlugUpdate +qall       # Update all Vim plugins
+vim +PlugUpgrade +PlugUpdate +CocUpdateSync +qall   # Update all Vim plugins
 
 # tmux
 ~/.config/tmux/plugins/tpm/bin/update_plugins all   # Update all tmux plugins

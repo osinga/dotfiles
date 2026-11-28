@@ -24,7 +24,7 @@ chflags hidden ~/src
 ################################################################################
 
 # General
-[[ -z $CI ]] && sudo softwareupdate -i -a    # Update App Store applications
+[[ -z $CI ]] && sudo softwareupdate --install --all   # Install macOS updates
 
 # Specific
 source ~/src/brew.sh                # Install Homebrew and related components
