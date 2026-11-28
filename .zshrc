@@ -82,7 +82,7 @@ function cd() {
 ################################################################################
 
 source $ZSH/oh-my-zsh.sh
-source ~/.fzf.zsh
+source <(fzf --zsh)
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 
@@ -93,8 +93,8 @@ source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 
 # fzf
 export FZF_COMPLETION_OPTS='--preview "cat {}"'     # Add a preview window
-export FZF_DEFAULT_COMMAND='ag --hidden -g ""'      # Set the default source
-export FZF_DEFAULT_OPTS='--border --color=16,border:7 --layout=reverse --margin=0,1'
+export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'  # Set the default source
+export FZF_DEFAULT_OPTS='--border --color=16,border:7 --layout=reverse --margin=0,1 --tabstop=2'
 
 # less
 export LESS='-R --tabs=2'                           # Keep colors and show tabs 2 wide

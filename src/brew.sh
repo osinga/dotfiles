@@ -12,8 +12,8 @@ packages=(
 	mole
 	node
 	postgresql@16
+	ripgrep
 	rustup
-	the_silver_searcher
 	tlrc
 	tmux
 	vim
@@ -21,9 +21,6 @@ packages=(
 )
 
 brew install "${packages[@]}"
-
-# Configure
-$(brew --prefix)/opt/fzf/install --all --no-bash --no-update-rc
 
 
 

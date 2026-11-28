@@ -186,7 +186,7 @@ nnoremap <silent> <Leader>C :Commits<CR>
 nnoremap <silent> <Leader>f :GFiles<CR>
 nnoremap <silent> <Leader>F :Files<CR>
 nnoremap <silent> <Leader>l :BLines<CR>
-nnoremap <silent> <Leader>L :Ag<CR>
+nnoremap <silent> <Leader>L :Rg<CR>
 
 " Navigate diagnostics
 nmap <silent> [g <Plug>(coc-diagnostic-prev)
