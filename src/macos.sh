@@ -205,8 +205,11 @@ defaults write com.apple.Safari ShowOverlayStatusBar -bool true
 # Terminal                                                                      #
 #################################################################################
 
-# Install Oh My Zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+# Install Oh My Zsh (in the folder `.zshrc` expects)
+ZSH="$HOME/.local/share/oh-my-zsh" sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+
+# Create the folders for zsh's completion cache and history (zsh doesn't create them)
+mkdir -p ~/.cache/zsh ~/.local/state/zsh
 
 # Hide the line marks
 defaults write com.apple.Terminal ShowLineMarks -bool false
@@ -265,11 +268,11 @@ defaults write com.apple.TextEdit RichText -bool false
 # tmux                                                                         #
 ################################################################################
 
-# Install TMP
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+# Install TPM
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 
 # Install plugins
-~/.tmux/plugins/tpm/bin/install_plugins
+~/.config/tmux/plugins/tpm/bin/install_plugins
 
 
 
@@ -320,10 +323,10 @@ defaults write org.m0k.Transmission WarningLegal -bool false
 ################################################################################
 
 # Create the necessary directories
-mkdir -p ~/.vim/backup ~/.vim/swap ~/.vim/undo
+mkdir -p ~/.cache/vim/{backup,swap,undo}
 
 # Install vim-plug
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+curl -fLo ~/.config/vim/autoload/plug.vim --create-dirs \
     https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 # Install plugins

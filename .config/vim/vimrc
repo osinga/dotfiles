@@ -104,6 +104,7 @@ set backupdir=~/.cache/vim/backup// " Where to store backup files
 set directory=~/.cache/vim/swap//   " Where to store swap files
 set undodir=~/.cache/vim/undo//     " Where to store undo files
 set undofile                        " Restore from the undo file on buffer read
+set viminfofile=~/.cache/vim/viminfo  " Where to store history and marks
 
 " Buffers
 set hidden                          " Hide buffers instead of unloading
@@ -150,8 +151,8 @@ augroup vimrc
     autocmd ColorScheme * call onedark#extend_highlight('Normal', { 'fg': { 'cterm16': 15 } })
 
     " Reload configuration files on update
-    autocmd BufWritePost .config/tmux/tmux.conf silent !tmux source-file %
-    autocmd BufWritePost .vimrc source %
+    autocmd BufWritePost */.config/tmux/tmux.conf silent !tmux source-file %
+    autocmd BufWritePost */.config/vim/vimrc source %
 
     " Save all buffers when losing focus
     autocmd FocusLost * :silent! wall

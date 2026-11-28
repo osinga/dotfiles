@@ -18,8 +18,13 @@ plugins=(
 )
 
 # Settings
-export ZSH=~/.oh-my-zsh                             # Set the folder path
+export ZSH=~/.local/share/oh-my-zsh                 # Set the folder path
+export ZSH_COMPDUMP=~/.cache/zsh/zcompdump-$ZSH_VERSION  # Keep the completion cache out of ~
+export ZSH_CUSTOM=~/.config/zsh                     # Set the custom folder path
 export ZSH_THEME=osinga                             # Set the terminal theme
+
+# History
+HISTFILE=~/.local/state/zsh/history                 # Keep the history file out of ~
 
 
 
