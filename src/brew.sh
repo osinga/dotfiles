@@ -5,9 +5,8 @@
 # Install
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-# Set up
-echo 'eval $(/opt/homebrew/bin/brew shellenv)' >> /Users/homefolder/.zprofile
-eval $(/opt/homebrew/bin/brew shellenv)
+# Set up for the rest of this install (`.zshrc` handles new shells)
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 
 
@@ -15,20 +14,25 @@ eval $(/opt/homebrew/bin/brew shellenv)
 # Packages                                                                     #
 ################################################################################
 
-# Install
-brew install fzf
-brew install gh
-brew install git
-brew install httpie
-brew install jq
-brew install mailpit
-brew install node
-brew install postgresql@15
-brew install the_silver_searcher
-brew install tldr
-brew install tmux
-brew install vim
-brew install zsh-syntax-highlighting
+packages=(
+	fzf
+	gh
+	git
+	httpie
+	jq
+	mailpit
+	mole
+	node
+	postgresql@16
+	rustup
+	the_silver_searcher
+	tlrc
+	tmux
+	vim
+	zsh-syntax-highlighting
+)
+
+brew install "${packages[@]}"
 
 # Configure
 $(brew --prefix)/opt/fzf/install --all --no-bash --no-update-rc
@@ -39,27 +43,27 @@ $(brew --prefix)/opt/fzf/install --all --no-bash --no-update-rc
 # Applications                                                                 #
 ################################################################################
 
-# Install
-brew install --cask 1password
-brew install --cask appcleaner
-brew install --cask figma
-brew install --cask firefox
-brew install --cask google-chrome
-brew install --cask imageoptim
-brew install --cask insomnia
-brew install --cask karabiner-elements
-brew install --cask keyboard-maestro
-brew install --cask plex
-brew install --cask raycast
-brew install --cask sf-symbols
-brew install --cask slack
-brew install --cask spotify
-brew install --cask tableplus
-brew install --cask tor-browser
-brew install --cask transmission
-brew install --cask visual-studio-code
-brew install --cask whatsapp
-brew install --cask zotero
+applications=(
+	1password
+	calibre
+	claude
+	claude-code
+	figma
+	firefox
+	google-chrome
+	imageoptim
+	karabiner-elements
+	keyboard-maestro
+	plex
+	sf-symbols
+	spotify
+	tableplus
+	tor-browser
+	transmission
+	whatsapp
+)
+
+brew install --cask "${applications[@]}"
 
 
 
@@ -67,12 +71,15 @@ brew install --cask zotero
 # Fonts                                                                        #
 ################################################################################
 
-# Install
-brew install --cask font-iosevka
-brew install --cask font-new-york
-brew install --cask font-sf-compact
-brew install --cask font-sf-mono
-brew install --cask font-sf-pro
+fonts=(
+	font-iosevka
+	font-new-york
+	font-sf-compact
+	font-sf-mono
+	font-sf-pro
+)
+
+brew install --cask "${fonts[@]}"
 
 
 
@@ -80,6 +87,5 @@ brew install --cask font-sf-pro
 # Services                                                                     #
 ################################################################################
 
-# Start
 brew services start mailpit
-brew services start postgresql@15
+brew services start postgresql@16

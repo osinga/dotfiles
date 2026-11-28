@@ -1,4 +1,13 @@
 ################################################################################
+# Homebrew                                                                     #
+################################################################################
+
+# Set PATH, HOMEBREW_PREFIX, and completions (before Oh My Zsh runs compinit)
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+
+
+################################################################################
 # Oh My Zsh                                                                    #
 ################################################################################
 
@@ -68,6 +77,9 @@ export FZF_COMPLETION_OPTS='--preview "cat {}"'     # Add a preview window
 export FZF_DEFAULT_COMMAND='ag --hidden -g ""'      # Set the default source
 export FZF_DEFAULT_OPTS='--border --color=16,border:7 --layout=reverse --margin=0,1'
 
+# Rust
+export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
+
 # Terminal
 export KEYTIMEOUT=1                                 # Kill the lag
 export TERM=xterm-256color-italic                   # Enable italics
@@ -81,4 +93,4 @@ export TERM=xterm-256color-italic                   # Enable italics
 source $ZSH/oh-my-zsh.sh
 source ~/.config/op/plugins.sh
 source ~/.fzf.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
