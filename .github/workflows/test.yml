@@ -3,6 +3,14 @@ name: Test
 on: push
 
 jobs:
+  lint:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the scripts
+        run: shellcheck --shell=bash --exclude=SC1090 src/*.sh  # SC1090: sourced scripts are checked separately
+
   test:
     name: Install
     runs-on: macos-latest

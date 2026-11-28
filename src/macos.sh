@@ -85,7 +85,7 @@ done
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 
 # Move archives to Trash after expanding
-defaults write com.apple.archiveutility dearchive-move-after -string "~/.Trash"
+defaults write com.apple.archiveutility dearchive-move-after -string "$HOME/.Trash"
 
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.DesktopServices DSDontWriteNetworkStores -bool true
