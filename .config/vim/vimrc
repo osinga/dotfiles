@@ -20,9 +20,9 @@ Plug 'junegunn/vim-easy-align'          " Align text
 Plug 'lambdalisue/fern.vim'             " File explorer
 Plug 'lervag/wiki.vim'                  " Personal wiki
 Plug 'neoclide/coc.nvim', { 'branch': 'release' }   " Intellisense
-Plug 'sheerun/vim-polyglot'             " Collection of syntaxes
 Plug 'tpope/vim-fugitive'               " Git plugin
 Plug 'tpope/vim-repeat'                 " Repeat plugin mappings
+Plug 'tpope/vim-sleuth'                 " Detect indentation
 Plug 'tpope/vim-surround'               " Surround with everything
 Plug 'tpope/vim-unimpaired'             " Complementary mappings
 
@@ -31,6 +31,7 @@ call plug#end()
 packadd! comment                        " Comment stuff out
 packadd! editorconfig                   " Apply the project's `.editorconfig`
 packadd! hlyank                         " Briefly highlight yanked text
+packadd! matchit                        " Jump between matching tags and keywords
 packadd! nohlsearch                     " Hide search results when idle or typing
 
 
@@ -98,6 +99,7 @@ let g:splitjoin_trailing_comma = 1
 let g:tmux_navigator_disable_when_zoomed = 1
 
 " vim-markdown
+let g:markdown_fenced_languages = ['json', 'sh', 'sql']
 let g:markdown_folding = 1
 
 " Accessibility
@@ -106,11 +108,13 @@ set clipboard=unnamed               " Use the macOS clipboard
 " Backup
 set backupdir=~/.cache/vim/backup// " Where to store backup files
 set directory=~/.cache/vim/swap//   " Where to store swap files
+set shortmess+=A                    " Don't warn when a file is open in another Vim
 set undodir=~/.cache/vim/undo//     " Where to store undo files
 set undofile                        " Restore from the undo file on buffer read
 set viminfofile=~/.cache/vim/viminfo  " Where to store history and marks
 
 " Buffers
+set autoread                        " Reload files changed outside of Vim
 set hidden                          " Hide buffers instead of unloading
 
 " Command line
@@ -119,6 +123,13 @@ set wildmode=longest,full           " 1 longest common string, 2 next full match
 " Folding
 set foldlevelstart=99               " Start with no folds closed
 set foldmethod=indent               " Fold based on indentation
+
+" Formatting
+set formatoptions+=j                " Remove comment markers when joining lines
+
+" Indentation (sleuth and `.editorconfig` override these per file)
+set shiftwidth=0                    " Indent by the width of a tab
+set tabstop=2                       " Show tabs as 2 spaces wide
 
 " Lines
 set display=lastline                " Show as much of the last line as possible
@@ -151,15 +162,18 @@ augroup vimrc
     " Equalize splits after window resize
     autocmd VimResized * wincmd =
 
-    " Hide search results after 4s (after polyglot has set it to 300ms)
-    autocmd VimEnter * set updatetime=4000
-
     " Reload configuration files on update
     autocmd BufWritePost */.config/tmux/tmux.conf silent !tmux source-file %
     autocmd BufWritePost */.config/vim/vimrc source %
 
+    " Reload files changed outside of Vim when idle
+    autocmd CursorHold * silent! checktime
+
     " Save all buffers when losing focus
     autocmd FocusLost * :silent! wall
+
+    " Treat MDX files as Markdown
+    autocmd BufRead,BufNewFile *.mdx setfiletype markdown
 
     " Tweak configuration in Markdown files
     autocmd FileType markdown
