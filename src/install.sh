@@ -14,16 +14,14 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # Dotfiles                                                                     #
 ################################################################################
 
-# Clone the dotfiles into a bare repository
+# A bare repository with ~ as its work tree
 git clone --bare https://github.com/osinga/dotfiles.git ~/.dotfiles
-
-# Check out the content from the bare repository
 git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" checkout --force
 
-# Set the `showUntrackedFiles` flag for this clone
+# So `dotfiles status` doesn't list every file in ~
 git --git-dir="$HOME/.dotfiles" config status.showUntrackedFiles no
 
-# Hide the `src` folder
+# Hide `src` in Finder
 chflags hidden ~/src
 
 
@@ -32,6 +30,6 @@ chflags hidden ~/src
 # Install                                                                      #
 ################################################################################
 
-[[ -z $CI ]] && sudo softwareupdate --install --all   # Install macOS updates
-source ~/src/brew.sh                # Install packages, applications, and fonts
-source ~/src/macos.sh               # Set macOS specific settings
+[[ -z $CI ]] && sudo softwareupdate --install --all
+source ~/src/brew.sh
+source ~/src/macos.sh

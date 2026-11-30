@@ -3,20 +3,20 @@
 ################################################################################
 
 # macOS
-sudo softwareupdate --install --all # Install macOS updates
+sudo softwareupdate --install --all
 
 # Homebrew
-brew update                         # Update to the latest version of Homebrew
-brew upgrade                        # Upgrade any already installed formulae
+brew update  # `brew upgrade` only updates Homebrew once a day
+brew upgrade
 
 # Node
-npm update --global                 # Update all global packages
+npm update --global
 
 # Rust
-rustup update                       # Update the Rust toolchains
+rustup update
 
 # Vim
-vim +PlugUpgrade +PlugUpdate +CocUpdateSync +qall   # Update all Vim plugins
+vim +PlugUpgrade +PlugUpdate +CocUpdateSync +qall
 
 # tmux
-~/.config/tmux/plugins/tpm/bin/update_plugins all   # Update all tmux plugins
+~/.config/tmux/plugins/tpm/bin/update_plugins all

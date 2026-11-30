@@ -23,5 +23,4 @@ mole purge --yes
 # Google Chrome previous versions
 open "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions"
 
-# Homebrew
 brew autoremove

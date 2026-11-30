@@ -1,4 +1,4 @@
-source $VIMRUNTIME/defaults.vim         " Load sensible defaults
+source $VIMRUNTIME/defaults.vim
 
 
 
@@ -8,31 +8,31 @@ source $VIMRUNTIME/defaults.vim         " Load sensible defaults
 
 call plug#begin('~/.config/vim/plugged')
 
-Plug '/opt/homebrew/opt/fzf'            " Fuzzy finder
-Plug 'AndrewRadev/splitjoin.vim'        " Switch single/multi line
-Plug 'airblade/vim-gitgutter'           " Show git status in gutter
-Plug 'christoomey/vim-tmux-navigator'   " Navigate between Vim/tmux
-Plug 'jiangmiao/auto-pairs'             " Auto close brackets etc.
-Plug 'joshdick/onedark.vim'             " One Dark theme
-Plug 'junegunn/fzf.vim'                 " Fuzzy finder
-Plug 'junegunn/goyo.vim'                " Distraction-free writing
-Plug 'junegunn/vim-easy-align'          " Align text
-Plug 'lambdalisue/fern.vim'             " File explorer
-Plug 'lervag/wiki.vim'                  " Personal wiki
-Plug 'neoclide/coc.nvim', { 'branch': 'release' }   " Intellisense
-Plug 'tpope/vim-fugitive'               " Git plugin
-Plug 'tpope/vim-repeat'                 " Repeat plugin mappings
-Plug 'tpope/vim-sleuth'                 " Detect indentation
-Plug 'tpope/vim-surround'               " Surround with everything
-Plug 'tpope/vim-unimpaired'             " Complementary mappings
+Plug '/opt/homebrew/opt/fzf'
+Plug 'AndrewRadev/splitjoin.vim'
+Plug 'airblade/vim-gitgutter'
+Plug 'christoomey/vim-tmux-navigator'
+Plug 'jiangmiao/auto-pairs'
+Plug 'joshdick/onedark.vim'
+Plug 'junegunn/fzf.vim'
+Plug 'junegunn/goyo.vim'
+Plug 'junegunn/vim-easy-align'
+Plug 'lambdalisue/fern.vim'
+Plug 'lervag/wiki.vim'
+Plug 'neoclide/coc.nvim', { 'branch': 'release' }
+Plug 'tpope/vim-fugitive'
+Plug 'tpope/vim-repeat'
+Plug 'tpope/vim-sleuth'
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-unimpaired'
 
 call plug#end()
 
-packadd! comment                        " Comment stuff out
-packadd! editorconfig                   " Apply the project's `.editorconfig`
-packadd! hlyank                         " Briefly highlight yanked text
-packadd! matchit                        " Jump between matching tags and keywords
-packadd! nohlsearch                     " Hide search results when idle or typing
+packadd! comment
+packadd! editorconfig
+packadd! hlyank
+packadd! matchit
+packadd! nohlsearch
 
 
 
@@ -41,16 +41,16 @@ packadd! nohlsearch                     " Hide search results when idle or typin
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 " Styling
-let &t_EI = "\<Esc>[2 q"                " Normal mode cursor
-let &t_SI = "\<Esc>[6 q"                " Insert mode cursor
-let &t_SR = "\<Esc>[4 q"                " Replace mode cursor
+let &t_EI = "\<Esc>[2 q"  " Block cursor in normal mode
+let &t_SI = "\<Esc>[6 q"  " Bar cursor in insert mode
+let &t_SR = "\<Esc>[4 q"  " Underline cursor in replace mode
 
-let &fillchars ..= ',eob: '             " Hide end-of-buffer lines (~)
+let &fillchars ..= ',eob: '  " Hide the ~ after the end of the buffer
 
-let g:onedark_termcolors = 16           " Use terminal's native 16 colors
-let g:onedark_terminal_italics = 1      " Enable italics
+let g:onedark_termcolors = 16  " Use the Terminal profile's colors, so it follows One Dark or One Light
+let g:onedark_terminal_italics = 1
 
-colorscheme onedark                     " Set the color scheme to One Dark
+colorscheme onedark
 
 " Coc
 let g:coc_global_extensions = [
@@ -63,8 +63,8 @@ let g:coc_global_extensions = [
 \ ]
 
 " GitGutter
-let g:gitgutter_close_preview_on_escape = 1 " Close the popup window with escape
-let g:gitgutter_preview_win_floating = 1    " Use popup window for hunk previews
+let g:gitgutter_close_preview_on_escape = 1
+let g:gitgutter_preview_win_floating = 1
 let g:gitgutter_sign_added = '∙'
 let g:gitgutter_sign_modified = '∙'
 let g:gitgutter_sign_modified_removed = '∙'
@@ -103,52 +103,52 @@ let g:markdown_fenced_languages = ['json', 'sh', 'sql']
 let g:markdown_folding = 1
 
 " Accessibility
-set clipboard=unnamed               " Use the macOS clipboard
+set clipboard=unnamed
 
 " Backup
-set backupdir=~/.cache/vim/backup// " Where to store backup files
-set directory=~/.cache/vim/swap//   " Where to store swap files
-set shortmess+=A                    " Don't warn when a file is open in another Vim
-set undodir=~/.cache/vim/undo//     " Where to store undo files
-set undofile                        " Restore from the undo file on buffer read
-set viminfofile=~/.cache/vim/viminfo  " Where to store history and marks
+set backupdir=~/.cache/vim/backup//
+set directory=~/.cache/vim/swap//
+set shortmess+=A  " Don't warn when a file is open in another Vim
+set undodir=~/.cache/vim/undo//
+set undofile
+set viminfofile=~/.cache/vim/viminfo
 
 " Buffers
-set autoread                        " Reload files changed outside of Vim
-set hidden                          " Hide buffers instead of unloading
+set autoread
+set hidden
 
 " Command line
-set wildmode=longest,full           " 1 longest common string, 2 next full match
+set wildmode=longest,full  " Complete the longest common part first, then cycle
 
 " Folding
-set foldlevelstart=99               " Start with no folds closed
-set foldmethod=indent               " Fold based on indentation
+set foldlevelstart=99  " Start with all folds open
+set foldmethod=indent
 
 " Formatting
-set formatoptions+=j                " Remove comment markers when joining lines
+set formatoptions+=j  " Remove comment markers when joining lines
 
 " Indentation (sleuth and `.editorconfig` override these per file)
-set shiftwidth=0                    " Indent by the width of a tab
-set tabstop=2                       " Show tabs as 2 spaces wide
+set shiftwidth=0  " Follow tabstop
+set tabstop=2
 
 " Lines
-set display=lastline                " Show as much of the last line as possible
-set number                          " Show line numbers
-set relativenumber                  " Use relative numbers
-set signcolumn=yes                  " Always show the sign column
-set smoothscroll                    " Make scrolling work with screen lines
+set display=lastline  " Show as much of a long last line as fits
+set number
+set relativenumber
+set signcolumn=yes
+set smoothscroll
 
 " Search
-set hlsearch                        " Highlight all matches for previous search
-set ignorecase                      " Ignore case in search patterns
-set smartcase                       " Don't ignore case if pattern has uppercase
+set hlsearch
+set ignorecase
+set smartcase
 
 " Spelling
-set spelllang=en_us,nl              " Define the spell checking languages
+set spelllang=en_us,nl
 
 " Splits
-set splitbelow                      " Open horizontal splits on the bottom
-set splitright                      " Open vertical splits on the right
+set splitbelow
+set splitright
 
 
 
@@ -166,13 +166,13 @@ augroup vimrc
     autocmd BufWritePost */.config/tmux/tmux.conf silent !tmux source-file %
     autocmd BufWritePost */.config/vim/vimrc source %
 
-    " Reload files changed outside of Vim when idle
+    " Pick up files changed outside of Vim (with autoread) when idle
     autocmd CursorHold * silent! checktime
 
     " Save all buffers when losing focus
     autocmd FocusLost * :silent! wall
 
-    " Treat MDX files as Markdown
+    " Vim has no MDX support, and MDX is mostly Markdown
     autocmd BufRead,BufNewFile *.mdx setfiletype markdown
 
     " Tweak configuration in Markdown files
@@ -233,6 +233,6 @@ function! s:ShowDocumentation()
     endif
 endfunction
 
-" Start EasyAlign in normal mode and visual mode
+" EasyAlign
 nmap ga <Plug>(EasyAlign)
 xmap ga <Plug>(EasyAlign)
