@@ -50,7 +50,7 @@ let &fillchars ..= ',eob: '  " Hide the ~ after the end of the buffer
 let g:onedark_termcolors = 16  " Use the Terminal profile's colors, so it follows One Dark or One Light
 let g:onedark_terminal_italics = 1
 
-colorscheme onedark
+silent! colorscheme onedark
 
 " Coc
 let g:coc_global_extensions = [
