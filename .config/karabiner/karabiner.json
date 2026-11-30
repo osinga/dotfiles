@@ -16,7 +16,13 @@
                                         "optional": ["caps_lock"]
                                     }
                                 },
-                                "to": [{ "key_code": "caps_lock" }],
+                                "to": [
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "caps_lock"
+                                    },
+                                    { "key_code": "vk_none" }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -41,7 +47,7 @@
                         ]
                     },
                     {
-                        "description": "Disable command+control+option+shift+w (this triggers Wireless Diagnostics)",
+                        "description": "Disable command+control+option+shift+w/,/. (these trigger Wireless Diagnostics and sysdiagnose)",
                         "manipulators": [
                             {
                                 "from": {
@@ -49,18 +55,12 @@
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
                                 },
                                 "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Disable command+control+option+shift+> (this triggers sysdiagnose)",
-                        "manipulators": [
+                            },
                             {
                                 "from": {
                                     "key_code": "comma",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
                                 },
-                                "to": [{ "key_code": "f13" }],
                                 "type": "basic"
                             },
                             {
@@ -68,7 +68,6 @@
                                     "key_code": "period",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
                                 },
-                                "to": [{ "key_code": "f13" }],
                                 "type": "basic"
                             }
                         ]
